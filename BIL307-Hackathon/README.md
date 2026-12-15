@@ -61,3 +61,7 @@ Betik dersin [kontrol programını](data/kontrol.py) çalıştırır. Kontrol ge
 - Hackathon teslimi 15 Aralık 2026, ders bitimi
 - Rapor teslimi 20 Aralık 2026, 23.59
 - Sunum 22 Aralık 2026, en fazla 5 slayt
+
+## Proje raporu
+
+[Anonim rapor](rapor/Rapor.pdf) proje klasöründe ayrı tutulur. [Teslim arşivi](teslim/Anonim.zip) notebook, özet ve iki tahmin dosyasını içerir.

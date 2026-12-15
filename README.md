@@ -2,8 +2,8 @@
 
 | Ders | Proje | Dosyalar |
 | --- | --- | --- |
-| BIL 305 · Biçimsel Diller ve Otomatlar | [Düzenli İfadeden Minimum DFA’ya Dönüşüm ve Simülasyon Aracı](BIL305-Duzenli-Ifadeden-Minimum-DFAya-Donusum-ve-Simulasyon-Araci/) | [Kod](BIL305-Duzenli-Ifadeden-Minimum-DFAya-Donusum-ve-Simulasyon-Araci/Proje/kod/) · [Rapor taslağı](BIL305-Duzenli-Ifadeden-Minimum-DFAya-Donusum-ve-Simulasyon-Araci/Proje/Rapor.pdf) · [Çalıştırma](BIL305-Duzenli-Ifadeden-Minimum-DFAya-Donusum-ve-Simulasyon-Araci/Proje/README.txt) |
-| BIL 307 · Yapay Öğrenmenin Temelleri | [Hackathon – Akıllı Fabrika, Arıza Tespiti ve Makine Segmentasyonu](BIL307-Hackathon-Akilli-Fabrika-Ariza-Tespiti-ve-Makine-Segmentasyonu/) | [Notebook](BIL307-Hackathon-Akilli-Fabrika-Ariza-Tespiti-ve-Makine-Segmentasyonu/notebook.ipynb) · [Veri](BIL307-Hackathon-Akilli-Fabrika-Ariza-Tespiti-ve-Makine-Segmentasyonu/data/) · [Sonuçlar](BIL307-Hackathon-Akilli-Fabrika-Ariza-Tespiti-ve-Makine-Segmentasyonu/teslim/) |
+| BIL 305 · Biçimsel Diller ve Otomatlar | [Düzenli İfadeden Minimum DFA’ya Dönüşüm ve Simülasyon Aracı](BIL305-Otomata/) | [Kod](BIL305-Otomata/Proje/kod/) · [Rapor taslağı](BIL305-Otomata/Proje/Rapor.pdf) · [Çalıştırma](BIL305-Otomata/Proje/README.txt) |
+| BIL 307 · Yapay Öğrenmenin Temelleri | [Hackathon – Akıllı Fabrika, Arıza Tespiti ve Makine Segmentasyonu](BIL307-Hackathon/) | [Notebook](BIL307-Hackathon/notebook.ipynb) · [Veri](BIL307-Hackathon/data/) · [Sonuçlar](BIL307-Hackathon/teslim/) · [Rapor](BIL307-Hackathon/rapor/Rapor.pdf) |
 
 ## BIL 305
 
@@ -14,7 +14,7 @@ Projenin kendi klasöründe `python3 Proje/kod/main.py` ile programı başlatın
 ## BIL 307
 
 Notebook, sensör verilerinden arıza olasılığını tahmin eder ve makineleri gruplara ayırır.
-Kurulum ve model karşılaştırması için [proje açıklamasına](BIL307-Hackathon-Akilli-Fabrika-Ariza-Tespiti-ve-Makine-Segmentasyonu/README.md) bakın.
+Kurulum ve model karşılaştırması için [proje açıklamasına](BIL307-Hackathon/README.md) bakın.
 
 ## Arşiv kopyaları
 
