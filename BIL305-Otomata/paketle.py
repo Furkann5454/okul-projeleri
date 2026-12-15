@@ -25,4 +25,4 @@ if __name__ == "__main__":
     for uye in uyeler[1:]:
         copyfile(ilk, hedef / (uye + ".zip"))
     print("Üç paket oluşturuldu.", hedef)
-    print("Yüklemeden önce el yazısı fotoğraflarını, karşılaştırmayı ve imzaları kontrol edin.")
+    print("Bu paketler anonim arşiv kopyalarıdır.")

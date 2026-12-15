@@ -19,4 +19,4 @@ Kurulum ve model karşılaştırması için [proje açıklamasına](BIL307-Hacka
 ## Arşiv kopyaları
 
 Öğrenci adları ve numaraları kaldırıldı. Kişi etiketleri her projedeki liste sırasını gösterir.
-BIL 305 raporunda el yazısı çözümleri ve imza alanları henüz boş. Arşivdeki ZIP dosyaları doğrudan LMS teslimi için uygun değildir.
+Arşivdeki raporlarda el yazısı veya imza yer almaz. Arşivdeki ZIP dosyaları doğrudan LMS teslimi için uygun değildir.

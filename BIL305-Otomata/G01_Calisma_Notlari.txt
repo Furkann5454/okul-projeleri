@@ -9,14 +9,7 @@ Kişi 3, tablo doldurma ile minimizasyonu yapıp minimum DFA'yı çizer.
 Herkes diğer iki aşamayı da anlatabilmeli. İş bölümünü teslime kadar gerçekten
 yaptığınız işlere göre güncelleyin.
 
-• Word belgesinde 2, 3 ve 4. sayfalardaki kutulara el yazısı fotoğraflarını
-  yerleştirin. Fotoğrafları satır içi ekleyin. Tablo 1 ve 2'ye kâğıttaki
-  sonuçları aktarın. Fotoğraflarda tüm oklar ve durumlar okunabilmeli.
-• 7. sayfadaki üç sayıyı el ile bulduğunuz sayılarla karşılaştırın. Fark varsa
-  nedenini yazın. Durum adlarının farklı olması tek başına hata göstermez.
-• Turuncu notları kaldırın. Son sayfadaki görevleri ve yapay zekâ kullanım
-  beyanını kontrol edin. Gerçek kullanımların hepsini yazın. Üç üye imzalasın.
-  Kapak dışında en fazla 8 sayfa var. Şablonun başlık ve yazı tiplerini koruyun.
+Bu arşivde kişisel bilgiler, imzalar ve el yazısı çözüm görselleri yer almaz.
 • Son belgeyi Proje klasörüne Rapor.pdf adıyla kaydedin. Bu klasörün bir üst
   dizininde python3 paketle.py komutunu çalıştırın. ZIP klasöründeki üç
   arşiv yeni PDF ile güncellenir. Taslak arşivleri olduğu gibi yüklemeyin.
