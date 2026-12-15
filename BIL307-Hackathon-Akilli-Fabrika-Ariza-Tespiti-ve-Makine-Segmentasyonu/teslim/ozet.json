@@ -1,0 +1,238 @@
+{
+  "grup_no": 2,
+  "uyeler": [
+    {
+      "ad_soyad": "Kişi 1",
+      "ogrenci_no": ""
+    },
+    {
+      "ad_soyad": "Kişi 2",
+      "ogrenci_no": ""
+    },
+    {
+      "ad_soyad": "Kişi 3",
+      "ogrenci_no": ""
+    }
+  ],
+  "veri_hazirlik": {
+    "cikarilan_sutunlar": [
+      "id",
+      "seri_no",
+      "sicaklik_f",
+      "kalibrasyon_kodu",
+      "teknisyen_cagrildi",
+      "vardiya"
+    ],
+    "cikarma_gerekcesi": "id → Kayıt kimliği, bilgi taşımaz (çıktı dosyası için ayrıca saklanır). seri_no → 3.000 satırda 2.996 farklı kimlik var. Yalnızca doğrulama katlarını oluştururken kullandık. sicaklik_f → sicaklik_c ile aynı bilgi (F = C*9/5+32, fark yuvarlama kadar); yalnızca bozuk °C değerlerini kurtarmak için kullanılır. kalibrasyon_kodu → Arızayla ilişkisi yok (ki-kare p=0.57, karşılıklı bilgi ~0). teknisyen_cagrildi → Çağrı arıza sonrasında yapılmış olabilir. Tahmin anında bilindiği doğrulanamadı. vardiya → Ki-kare testinde p=0,13. Sütun çıkarma deneyinde vardiya kaldırılınca F1 0,746'dan 0,764'e çıktı.",
+    "eksik_deger_yontemi": "Eksik veya geçersiz Celsius ölçümleri uygun Fahrenheit ölçümünden hesaplandı. Profil RF'de GMM tam gözlemlerden öğrenildi. Atamada mevcut sensörler kullanıldı. Orman eksikleri doğrudan işler. Diğer adaylarda eğitim katının medyanı kullanıldı.",
+    "aykiri_deger_yontemi": "Fiziksel aralıklar dışındaki değerler eksik kabul edildi. Yalnızca IQR sınırını aşan geçerli ölçümler korundu.",
+    "olcekleme": "Her eğitim katında GMM öncesi StandardScaler uygulandı. Sıcaklık, titreşim ve akım profil içinde standartlaştırıldı. Bakım günleri (gün - 182) / 105 ile ölçeklendi.",
+    "kategorik_kodlama": "Vardiya yazımları birleştirildi ve vardiya dışarıda bırakıldı. Profil RF dokuz sayısal özellik kullanır."
+  },
+  "siniflandirma": {
+    "dogrulama_yontemi": "StratifiedGroupKFold, seri_no ile beş dış kat, shuffle=True, random_state=42. Her turda diğer dört katın iç doğrulama puanlarıyla eşik seçildi. F1 tüm dış kat tahminlerinin birleştirilmesiyle hesaplandı. Son karar eşiği tüm eğitimin kat dışı puanlarından belirlendi. Önceki ayar ve sütun denemeleri aynı veriyle yapıldı.",
+    "dengesizlik_yontemi": "Pozitif sınıf arıza (1). Her modelin F1 eşiği ayrı belirlendi. SVM karar puanını, diğer modeller arıza olasılığını kullanır. Lojistik regresyon, SVM, RF-15 ve HGB-16 için dengeli sınıf ağırlıkları kullanıldı.",
+    "denenen_modeller": [
+      {
+        "model": "Profil RF",
+        "hiperparametreler": {
+          "n_estimators": 120,
+          "min_samples_leaf": 3,
+          "random_state": 42,
+          "n_jobs": 1,
+          "profil_gmm": {
+            "n_components": 4,
+            "covariance_type": "diag",
+            "n_init": 5,
+            "random_state": 307
+          },
+          "profil_sensorleri": [
+            "sicaklik_c",
+            "titresim_mm_s",
+            "basinc_bar",
+            "akim_a",
+            "gurultu_db"
+          ],
+          "karar_esigi": 0.3288035113035113
+        },
+        "dogrulama_f1": 0.851406
+      },
+      {
+        "model": "RF + HGB",
+        "hiperparametreler": {
+          "rf": {
+            "n_estimators": 500,
+            "max_depth": 15,
+            "max_features": "sqrt",
+            "class_weight": "balanced",
+            "random_state": 42,
+            "n_jobs": 2
+          },
+          "hgb": {
+            "max_leaf_nodes": 16,
+            "learning_rate": 0.1,
+            "l2_regularization": 1.0,
+            "class_weight": "balanced",
+            "max_iter": 300,
+            "random_state": 42
+          },
+          "voting": "soft",
+          "karar_esigi": 0.6152830113490877
+        },
+        "dogrulama_f1": 0.771084
+      },
+      {
+        "model": "HGB-15",
+        "hiperparametreler": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.07,
+          "max_iter": 100,
+          "random_state": 42,
+          "karar_esigi": 0.3555724030403242
+        },
+        "dogrulama_f1": 0.770667
+      },
+      {
+        "model": "HGB-16",
+        "hiperparametreler": {
+          "max_leaf_nodes": 16,
+          "learning_rate": 0.1,
+          "l2_regularization": 1.0,
+          "class_weight": "balanced",
+          "max_iter": 300,
+          "random_state": 42,
+          "karar_esigi": 0.6798101331983124
+        },
+        "dogrulama_f1": 0.768407
+      },
+      {
+        "model": "Extra Trees",
+        "hiperparametreler": {
+          "n_estimators": 300,
+          "random_state": 42,
+          "n_jobs": 2,
+          "karar_esigi": 0.31
+        },
+        "dogrulama_f1": 0.760814
+      },
+      {
+        "model": "RF",
+        "hiperparametreler": {
+          "n_estimators": 300,
+          "random_state": 42,
+          "n_jobs": 2,
+          "karar_esigi": 0.36
+        },
+        "dogrulama_f1": 0.756972
+      },
+      {
+        "model": "RF-15",
+        "hiperparametreler": {
+          "n_estimators": 500,
+          "max_depth": 15,
+          "max_features": "sqrt",
+          "class_weight": "balanced",
+          "random_state": 42,
+          "n_jobs": 2,
+          "karar_esigi": 0.5003080848240302
+        },
+        "dogrulama_f1": 0.73385
+      },
+      {
+        "model": "Gradient Boosting",
+        "hiperparametreler": {
+          "n_estimators": 150,
+          "max_depth": 3,
+          "learning_rate": 0.06,
+          "random_state": 42,
+          "karar_esigi": 0.38301462894205657
+        },
+        "dogrulama_f1": 0.719677
+      },
+      {
+        "model": "Karar ağacı",
+        "hiperparametreler": {
+          "max_depth": 7,
+          "min_samples_leaf": 10,
+          "random_state": 42,
+          "karar_esigi": 0.4
+        },
+        "dogrulama_f1": 0.641124
+      },
+      {
+        "model": "SVM",
+        "hiperparametreler": {
+          "C": 2,
+          "class_weight": "balanced",
+          "kernel": "rbf",
+          "karar_esigi": 0.5125296143968653
+        },
+        "dogrulama_f1": 0.560197
+      },
+      {
+        "model": "Lojistik regresyon",
+        "hiperparametreler": {
+          "max_iter": 2000,
+          "class_weight": "balanced",
+          "karar_esigi": 0.6098078848792671
+        },
+        "dogrulama_f1": 0.477167
+      },
+      {
+        "model": "kNN",
+        "hiperparametreler": {
+          "n_neighbors": 21,
+          "karar_esigi": 0.19047619047619047
+        },
+        "dogrulama_f1": 0.435685
+      },
+      {
+        "model": "Naive Bayes",
+        "hiperparametreler": {
+          "var_smoothing": 1e-09,
+          "karar_esigi": 0.33891452293065133
+        },
+        "dogrulama_f1": 0.336306
+      }
+    ],
+    "secilen_model": "Profil RF",
+    "en_onemli_3_ozellik": [
+      "titresim_mm_s",
+      "sicaklik_c",
+      "basinc_bar"
+    ]
+  },
+  "kumeleme": {
+    "yontem": "GaussianMixture (covariance_type=diag, n_init=10, random_state=307)",
+    "kume_sayisi": 4,
+    "k_secim_yontemi": "k=1-10 aralığında diyagonal ve tam GMM karşılaştırıldı. En düşük BIC 5574.56 ile k=4. K-Means dirseği ve silueti incelendi (en yüksek siluet k=2). Ward ve K-Means ile aynı alt örneklerde karşılaştırılan seçili GMM'nin 30 tekrarda ortalama kararlılık ARI değeri 1.00000. Gizli etiketlere göre ARI bilinmiyor.",
+    "kullanilan_sutunlar": [
+      "sicaklik_c",
+      "titresim_mm_s",
+      "basinc_bar",
+      "devir_rpm",
+      "akim_a",
+      "gurultu_db",
+      "nem_yuzde"
+    ],
+    "olcekleme": "Yedi sensörde StandardScaler. Kimlik dışarıda bırakıldı."
+  },
+  "pca": {
+    "bilesen_sayisi": 4,
+    "aciklanan_varyans_orani": 0.95165624,
+    "yorum": "İlk iki bileşen %71.25, ilk 4 bileşen %95.17 varyans açıklıyor. PC1'de akım, titreşim ve gürültü, PC4'te sıcaklık ile basınç karşıtlığı öne çıkıyor. PCA görselleştirme ve özetleme için kullanıldı. GMM yedi sensörle eğitildi."
+  },
+  "gerekceler": {
+    "secilen_model_neden": "Profil RF, aynı beş dış katta 13 aday arasında en yüksek arıza F1 değerini aldı (0.851406). İkinci sıradaki RF + HGB için F1 0.771084. 318 arıza yakalandı, 64 arıza kaçırıldı ve 47 yanlış alarm oluştu. Test tahmini tüm eğitim verisi ve 0.328804 eşiğiyle üretildi. Gizli test F1'i bilinmiyor.",
+    "fark_edilen_veri_sorunlari": "Yedi ölçüm sütununda eksikler, sıcaklık, titreşim ve akımda -999 kodları ve %100 üzeri nem değerleri bulundu. Sıcaklık iki birimde tutulmuş. Teknisyen çağrısı arızadan sonra kaydedilmiş olabileceği için sızıntı riski taşıyor.",
+    "kumeleme_ve_siniflandirma_iliskisi": "Yedi sensörle yapılan kümeleme dört makine profilini destekledi. Arıza modelinde beş sensörle her eğitim katında ayrı bir GMM kuruldu. Sıcaklık, titreşim ve akım kendi profillerine göre değerlendirildi. KM kayıtları eğitim verisine eklenmedi."
+  },
+  "yapay_zeka_kullanimi": {
+    "kullanildi": true,
+    "araclar": [
+      "ChatGPT (Codex)",
+      "Claude (Claude Code)"
+    ],
+    "ne_icin": "İş bölümü, Git işlemleri, veri inceleme ve ön işleme, kod yazma, sınıflandırma modellerinin ve karar eşiklerinin karşılaştırılması, kümeleme, PCA, grafikler, sonuçları yorumlama, hata ayıklama, notebook birleştirme ve teslim dosyalarının hazırlanıp kontrol edilmesi."
+  }
+}

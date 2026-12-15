@@ -1,0 +1,60 @@
+G01 • Sunum provası ve teslim kontrolü
+Bu notlar çalışma içindir. LMS paketine eklenmez.
+
+1. El ile çözüm ve teslim
+
+Kişi 1, ifadenin önceliklerini ve Thompson kurallarını inceleyip
+NFA'yı kâğıda çizer. Kişi 2, ε-kapanışlarını ve DFA tablosunu çıkarır.
+Kişi 3, tablo doldurma ile minimizasyonu yapıp minimum DFA'yı çizer.
+Herkes diğer iki aşamayı da anlatabilmeli. İş bölümünü teslime kadar gerçekten
+yaptığınız işlere göre güncelleyin.
+
+• Word belgesinde 2, 3 ve 4. sayfalardaki kutulara el yazısı fotoğraflarını
+  yerleştirin. Fotoğrafları satır içi ekleyin. Tablo 1 ve 2'ye kâğıttaki
+  sonuçları aktarın. Fotoğraflarda tüm oklar ve durumlar okunabilmeli.
+• 7. sayfadaki üç sayıyı el ile bulduğunuz sayılarla karşılaştırın. Fark varsa
+  nedenini yazın. Durum adlarının farklı olması tek başına hata göstermez.
+• Turuncu notları kaldırın. Son sayfadaki görevleri ve yapay zekâ kullanım
+  beyanını kontrol edin. Gerçek kullanımların hepsini yazın. Üç üye imzalasın.
+  Kapak dışında en fazla 8 sayfa var. Şablonun başlık ve yazı tiplerini koruyun.
+• Son belgeyi Proje klasörüne Rapor.pdf adıyla kaydedin. Bu klasörün bir üst
+  dizininde python3 paketle.py komutunu çalıştırın. ZIP klasöründeki üç
+  arşiv yeni PDF ile güncellenir. Taslak arşivleri olduğu gibi yüklemeyin.
+• Her üye kendi adlı ZIP'i en geç 21 Aralık 2026 saat 23.59'da LMS'ye
+  yüklemeli. 23 Aralık Çarşamba ders başında üç üye de hazır olmalı.
+  Sunumda teslim edilen kod kullanılır. Teslimden sonra kodu değiştirmeyin.
+
+2. G01 ifadesini sözlü anlatma
+
+(ab)*(a|b?)c+ içinde (ab)* sıfır veya daha çok tam ab çifti üretir.
+(a|b?) kısmı a, b veya ε olabilir. Son c+ en az bir c gerektirir.
+Sadece c yeterlidir. ab sonuna c eklenmediğinden reddedilir.
+
+• Ayrıştırıcı, yan yana yazmayı iç gösterimde noktayla belirtir.
+  İşleçleri ilgili parçaların sonuna koyunca ab.*ab?|.c+. elde edilir.
+• Thompson adımında beş harf oluşumu 10 durum verir. Yıldız, soru işareti,
+  birleşim ve artı ikişer durum ekler. Birleştirme yalnızca ε oku ekler.
+  Sonuç 18'dir. Farklı bir Thompson gösterimi farklı sayıda durum üretebilir.
+• ε-kapanışı, giriş tüketmeden ulaşılabilen tüm durumları ve kaynak durumu
+  içerir. DFA'da geçiş için önce harfi oku, ulaşılan kümenin kapanışını al.
+  q17'yi içeren DFA durumu kabul eder. Hiç durum kalmazsa boş kümeye geçilir.
+• D0 ile D5'in ikisi de reddedicidir ve a, b, c geçişleri aynıdır.
+  Bu iki durum birleşir. D2 ve D3'ün geçişleri de aynıdır ancak D3 kabul
+  eder. Boş son ek bile ikisini ayırır. Bu yüzden birleşemezler.
+• Minimum DFA'da M0 başlangıç, M3 kabul, M4 tuzaktır. M4 her harfte M4'e
+  döner. Tuzak dahil 5 durum vardır.
+• Neden daha fazla küçülmez? M3'ü ε, M4'ü diğer kabul etmeyen durumlardan c
+  ayırır. M0 ile M1'i ac, M0 ile M2'yi ac, M1 ile M2'yi bc ayırır.
+  Böylece her çift için farklı sonuç veren en az bir son ek vardır.
+
+3. Canlı prova
+
+Proje klasöründe python3 kod/main.py çalıştırın. Önce G01 ifadesini girin.
+abbcc için M0 → M1 → M0 → M2 → M3 → M3, sonuç KABUL.
+ca için M0 → M3 → M4, sonuç RED. Enter ile boş kelime de RED.
+:yeni yazıp (a|b)*abb girin. babb kabul edilir, cabb reddedilir.
+Sonra (a|b|c)* ile boş kelimeyi deneyin. Tek durumlu bu DFA boş kelimeyi
+kabul eder. Tam olduğu için fazladan tuzak eklenmez.
+
+Herkes bir tur programı çalıştırsın. Diğer iki kişi rastgele bir geçişin
+nasıl bulunduğunu ve iki durumun neden birleşip birleşmediğini sorsun.

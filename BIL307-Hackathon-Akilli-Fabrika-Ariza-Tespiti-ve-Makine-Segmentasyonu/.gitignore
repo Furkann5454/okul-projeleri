@@ -1,0 +1,13 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.zip
+.DS_Store
+*.yerel.json
+*.ipynb.tmp
+*.zip.tmp
+taslak.ipynb
+!teslim/Anonim.zip
